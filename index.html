@@ -1,0 +1,1865 @@
+ `html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Квиз: Избирательное право и референдумы в Республике Беларусь</title>
+  <!-- Подключение Tailwind CSS для адаптивной вёрстки -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Подключение шрифта Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Базовые настройки типографики и плавности */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Анимация появления экранов */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Анимация встряски при ошибке валидации */
+    .shake {
+      animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+
+    /* Стилизация полосы прокрутки */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    /* Специальный режим печати для чистого листа с QR-кодом */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-sheet, #print-sheet * {
+        visibility: visible;
+      }
+      #print-sheet {
+        position: fixed;
+        inset: 0;
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        padding: 2rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-slate-50 text-slate-900 selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Скрытый лист для прямой печати QR-кода -->
+  <div id="print-sheet" class="hidden">
+    <h1 class="text-2xl font-bold text-slate-900 mb-3 max-w-lg">
+      Квиз: Избирательное право и референдумы в Республике Беларусь
+    </h1>
+    <p class="text-base text-slate-600 mb-6">
+      Наведите камеру смартфона на QR-код, чтобы открыть и пройти тест
+    </p>
+    <div class="p-4 bg-white border-2 border-slate-200 rounded-2xl mb-6">
+      <img id="print-qr-img" src="" alt="QR-код квиза" class="w-80 h-80 object-contain mx-auto" />
+    </div>
+    <p id="print-url-text" class="text-sm font-mono text-slate-700 break-all max-w-md"></p>
+  </div>
+
+  <!-- Верхняя шапка сайта -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button
+        type="button"
+        id="header-home-btn"
+        class="flex items-center gap-2.5 text-left group focus:outline-none"
+        title="На стартовый экран"
+      >
+        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm group-hover:bg-emerald-700 transition-colors shrink-0">
+          ?
+        </span>
+        <span class="font-bold text-sm sm:text-base text-slate-800 leading-tight line-clamp-2">
+          Избирательное право РБ
+        </span>
+      </button>
+ <button
+        type="button"
+        id="open-qr-header-btn"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 transition-colors shrink-0 min-h-[42px]"
+      >
+        <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h3v3h-3v-3zm4 0h3v7h-3v-7zm-4 4h3v3h-3v-3z" />
+        </svg>
+        <span>QR-код</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Основной контейнер приложения -->
+  <main class="flex-grow w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ========================================================= -->
+    <!-- ЭКРАН 1: СТАРТОВЫЙ ЭКРАН                                  -->
+    <!-- ========================================================= -->
+    <section id="screen-start" class="fade-in">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10">
+        <!-- Бейдж с параметрами теста -->
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-xs sm:text-sm font-semibold mb-5 border border-emerald-200">
+          <span>15 вопросов</span>
+          <span aria-hidden="true">•</span>
+          <span>Максимум 18 баллов</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
+          Квиз: Избирательное право и референдумы в Республике Беларусь
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-7">
+          Тест состоит из 15 вопросов (максимум 18 баллов). На вопросы с выбором ответа выберите один вариант, а в заданиях на заполнение пробелов впишите или выберите нужные значения. Все вопросы обязательны. Вы можете возвращаться к предыдущим вопросам, ответы сохраняются автоматически.
+        </p>
+
+        <!-- Информационные карточки -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Типы заданий</div>
+            <div class="text-sm font-semibold text-slate-800">Выбор, ввод текста и таблица</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Навигация</div>
+            <div class="text-sm font-semibold text-slate-800">Свободный возврат к вопросам</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Итог</div>
+            <div class="text-sm font-semibold text-slate-800">Подробный разбор после теста</div>
+          </div>
+        </div>
+
+        <!-- Уведомление о сохранённом незавершённом прогрессе -->
+        <div id="resume-notice" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-sm text-amber-900">
+            <span class="font-semibold">Обнаружена незавершённая попытка.</span> Вы можете продолжить с того места, где остановились, или начать заново.
+          </div>
+          <button
+            type="button"
+            id="resume-quiz-btn"
+            class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition-colors shrink-0 min-h-[44px]"
+          >
+            Продолжить
+          </button>
+        </div>
+ <!-- Основные кнопки действий -->
+        <div class="flex flex-col sm:flex-row gap-3.5">
+          <button
+            type="button"
+            id="start-quiz-btn"
+            class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-base sm:text-lg shadow-md shadow-emerald-600/20 transition-all min-h-[56px]"
+          >
+            <span>Начать квиз</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="start-qr-btn"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-semibold text-base transition-colors min-h-[56px]"
+          >
+            <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h3v3h-3v-3zm4 0h3v7h-3v-7zm-4 4h3v3h-3v-3z" />
+            </svg>
+            <span>QR-код для доступа к квизу</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ЭКРАН 2: ПРОХОЖДЕНИЕ КВИЗА                                -->
+    <!-- ========================================================= -->
+    <section id="screen-quiz" class="hidden fade-in">
+      <!-- Верхняя панель прогресса -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="progress-label" class="text-sm sm:text-base font-bold text-slate-800">
+            Вопрос 1 из 15
+          </span>
+          <span id="question-points-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700">
+            1 балл
+          </span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div
+            id="progress-bar-fill"
+            class="h-full bg-emerald-600 rounded-full transition-all duration-300"
+            style="width: 6.66%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Карточка текущего вопроса -->
+      <div id="question-card" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 mb-5">
+        <div id="question-type-tag" class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">
+          Множественный выбор
+        </div>
+        <h2 id="question-text" class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug mb-6">
+          Текст вопроса
+        </h2>
+
+        <!-- Динамическая область для вариантов ответа или полей ввода -->
+        <div id="question-body" class="space-y-3"></div>
+
+        <!-- Сообщение об ошибке валидации -->
+        <div
+          id="validation-error"
+          role="alert"
+          class="hidden mt-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-start gap-2.5"
+        >
+          <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+          <span id="validation-error-text">Пожалуйста, ответьте на вопрос, чтобы продолжить.</span>
+        </div>
+      </div>
+ <!-- Кнопки навигации Назад / Далее -->
+      <div class="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          id="prev-btn"
+          class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-2xl bg-white border border-slate-300 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-semibold text-base transition-colors min-h-[54px] disabled:opacity-40 disabled:pointer-events-none"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+          </svg>
+          <span>Назад</span>
+        </button>
+
+        <button
+          type="button"
+          id="next-btn"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-7 sm:px-9 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-base shadow-md shadow-emerald-600/20 transition-all min-h-[54px]"
+        >
+          <span id="next-btn-text">Далее</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ЭКРАН 3: РЕЗУЛЬТАТЫ И РАЗБОР ОТВЕТОВ                      -->
+    <!-- ========================================================= -->
+    <section id="screen-results" class="hidden fade-in space-y-6">
+      <!-- Карточка итогового счёта -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10 text-center">
+        <div id="result-badge" class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-4">
+          Квиз завершён
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+          Ваш результат
+        </h1>
+        <p id="result-summary-subtitle" class="text-slate-600 text-base mb-7">
+          Ознакомьтесь с набранными баллами и разбором каждого вопроса ниже.
+        </p>
+
+        <!-- Метрики результата -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">Набрано баллов</div>
+            <div id="score-points" class="text-3xl font-extrabold text-emerald-900">0 из 18</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Выполнение</div>
+            <div id="score-percent" class="text-3xl font-extrabold text-slate-900">0%</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Верных вопросов</div>
+            <div id="score-questions" class="text-3xl font-extrabold text-slate-900">0 из 15</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button
+            type="button"
+            id="restart-quiz-btn"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-base shadow-md shadow-emerald-600/20 transition-all min-h-[54px]"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Пройти ещё раз</span>
+          </button>
+
+          <button
+            type="button"
+            id="results-qr-btn"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-base transition-colors min-h-[54px]"
+          >
+            <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h3v3h-3v-3zm4 0h3v7h-3v-7zm-4 4h3v3h-3v-3z" />
+            </svg>
+            <span>Постоянный QR-код</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Подробный разбор всех 15 вопросов -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-5">
+          Разбор ответов (все 15 вопросов)
+        </h2>
+        <div id="review-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="border-t border-slate-200 bg-white mt-10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
+      <span>Квиз: Избирательное право и референдумы в Республике Беларусь</span>
+      <button
+        type="button"
+        id="footer-qr-btn"
+        class="text-emerald-700 hover:text-emerald-800 font-semibold underline underline-offset-4 py-1"
+      >
+        Постоянный QR-код для печати
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- МОДАЛЬНОЕ ОКНО: ПОСТОЯННЫЙ QR-КОД ДЛЯ ПЕЧАТИ И СКАЧИВАНИЯ -->
+  <!-- ========================================================= -->
+  <div
+    id="qr-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qr-modal-title"
+  >
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 sm:p-8 relative my-auto fade-in">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <h3 id="qr-modal-title" class="text-xl sm:text-2xl font-bold text-slate-900">
+            Постоянный QR-код квиза
+          </h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Высокое разрешение (600×600 px) с уровнем коррекции ошибок H для надёжной печати и сканирования.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="close-qr-modal-btn"
+          class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition-colors"
+          aria-label="Закрыть"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Предупреждение о временном или локальном адресе -->
+      <div id="qr-url-warning" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm leading-relaxed">
+        <strong>Внимание:</strong> текущая страница открыта по локальному или временному адресу (<code class="font-mono bg-amber-100 px-1 rounded" id="detected-protocol-label">local</code>). Чтобы QR-код работал у всех пользователей после распечатки, вставьте ниже постоянный опубликованный адрес сайта (например, <code class="font-mono bg-amber-100 px-1 rounded">https://username.github.io/quiz/</code>).
+      </div>
+ <!-- Поле ввода постоянного URL -->
+      <div class="mb-5">
+        <label for="qr-url-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+          Постоянный адрес (URL) опубликованного квиза:
+        </label>
+        <div class="flex gap-2">
+          <input
+            type="url"
+            id="qr-url-input"
+            placeholder="https://username.github.io/quiz/"
+            class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+          />
+          <button
+            type="button"
+            id="copy-url-btn"
+            class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors shrink-0"
+            title="Скопировать ссылку"
+          >
+            Копировать
+          </button>
+        </div>
+        <p id="copy-feedback" class="hidden text-xs font-semibold text-emerald-700 mt-1.5">
+          Ссылка скопирована в буфер обмена!
+        </p>
+      </div>
+
+      <!-- Холст с QR-кодом (600x600 реальное разрешение, адаптивное отображение) -->
+      <div class="flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-5">
+        <canvas
+          id="qr-canvas"
+          width="600"
+          height="600"
+          class="w-56 h-56 sm:w-64 sm:h-64 bg-white rounded-xl shadow-xs border border-slate-200"
+        ></canvas>
+        <span id="qr-encoded-caption" class="mt-3 text-xs font-mono text-slate-500 break-all text-center max-w-full"></span>
+      </div>
+
+      <!-- Кнопки скачивания и печати -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          type="button"
+          id="download-qr-btn"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base transition-colors min-h-[50px]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+          </svg>
+          <span>Скачать QR-код (PNG)</span>
+        </button>
+
+        <button
+          type="button"
+          id="print-qr-btn"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm sm:text-base transition-colors min-h-[50px]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Распечатать QR-код</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ЛОГИКА КВИЗА И ВСТРОЕННЫЙ ГЕНЕРАТОР QR-КОДОВ (PURE JS)    -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. БАЗА ДАННЫХ ВОПРОСОВ (СТРОГО 15 ВОПРОСОВ, СУММА 18 БАЛЛОВ)
+     * =========================================================================
+     */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        type: 'single',
+        points: 1,
+        text: 'Какой нормативный правовой акт регулирует порядок проведения выборов и референдумов в Беларуси?',
+        options: [
+          'Гражданский кодекс',
+          'Уголовный кодекс',
+          'Избирательный кодекс',
+ 'Трудовой кодекс'
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 2,
+        type: 'single',
+        points: 1,
+        text: 'С какого возраста гражданин Республики Беларусь приобретает право избирать?',
+        options: [
+          'С 16 лет',
+          'Достигший ко дню или в день выборов 18 лет',
+          'Достигший ко дню или в день выборов 21 года',
+          'С 25 лет'
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 3,
+        type: 'single',
+        points: 1,
+        text: 'Кто имеет право участвовать в выборах в Республике Беларусь?',
+        options: [
+          'Все лица, проживающие на территории Беларуси, обладающие избирательным правом',
+          'Только граждане Республики Беларусь, достигшие 18 лет и обладающие избирательным правом',
+          'Граждане, достигшие ко дню или в день выборов 16 лет'
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 4,
+        type: 'single',
+        points: 1,
+        text: 'Что означает принцип тайного голосования?',
+        options: [
+          'Результаты выборов не публикуются',
+          'Избиратель обязан сообщить комиссии о своём выборе',
+          'Контроль за волеизъявлением избирателя во время голосования запрещается',
+          'Голосование проводится без избирательных комиссий'
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 5,
+        type: 'single',
+        points: 1,
+        text: 'Кто не имеет права участвовать в выборах согласно законодательству Беларуси?',
+        options: [
+          'Все граждане Республики Беларусь достигшие ко дню или в день выборов 18 лет',
+          'Работающие на государственных должностях граждане',
+          'Граждане, признанные судом недееспособными, и лица, содержащиеся по приговору суда в местах лишения свободы',
+          'Лица, содержащиеся по приговору суда в местах лишения свободы'
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 6,
+        type: 'single',
+        points: 1,
+        text: 'Что означает принцип всеобщего избирательного права?',
+        options: [
+          'Все граждане обязаны голосовать',
+          'Право избирать предоставляется гражданам, достигшим 18 лет, при отсутствии предусмотренных законом ограничений',
+          'Голосовать могут только лица, постоянно проживающие на территории Республики Беларусь'
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 7,
+        type: 'single',
+        points: 1,
+        text: 'Что означает принцип равного избирательного права?',
+        options: [
+          'Каждый избиратель имеет один голос',
+          'Некоторые граждане имеют два голоса',
+          'Количество голосов зависит от возраста',
+          'Голоса депутатов имеют больший вес'
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 8,
+        type: 'single',
+        points: 1,
+        text: 'Что означает принцип гласности при проведении выборов?',
+        options: [
+          'При голосовании любой желающий может участвовать в подсчете голосов избирателей',
+          'Подготовка и проведение выборов осуществляются открыто и гласно',
+          'Проведение избирательной кампании исключительно посредством официальных государственных средств массовой информации',
+          'Граждане могут показывать свою заполненную бюллетень в социальных сетях'
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 9,
+        type: 'fill_single',
+        points: 1,
+        text: 'Минимальный возраст, установленный для кандидата на должность Президента Республики Беларусь, составляет (a) ____',
+        placeholder: 'Например: 40 лет',
+        acceptedAnswers: ['40 лет', '40'],
+        displayCorrect: 'a. 40 лет'
+      },
+      {
+        id: 10,
+        type: 'single',
+        points: 1,
+        text: 'Что означает принцип свободных выборов?',
+ options: [
+          'Гражданин обязан голосовать за предложенного кандидата',
+          'Избиратель самостоятельно решает, участвовать ли ему в выборах и за кого голосовать',
+          'Голосовать можно только по месту работы',
+          'Выборы могут проводиться раз в пять лет, а могут проводиться по инициативе ВНС чаще одного раза в год'
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 11,
+        type: 'single',
+        points: 1,
+        text: 'Решение, принятое на республиканском референдуме, может быть изменено или отменено только Президентом Республики Беларусь.',
+        options: [
+          'Да',
+          'Нет'
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 12,
+        type: 'single',
+        points: 1,
+        text: 'Что означает принцип прямого избирательного права?',
+        options: [
+          'Депутаты избираются гражданами непосредственно',
+          'Депутатов Палаты представителей избирают депутаты Местных Советов депутатов',
+          'Депутатов всех уровней назначает Президент по предварительному согласию Президиума ВНС',
+          'Депутатов всех уровней назначает ВНС по предварительному согласию Президиума ВНС'
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 13,
+        type: 'single',
+        points: 1,
+        text: 'Кто избирает Президента Республики Беларусь?',
+        options: [
+          'Национальное собрание Республики Беларусь',
+          'Конституционный Суд',
+          'Граждане Республики Беларусь непосредственно',
+          'Центральная избирательная комиссия'
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 14,
+        type: 'fill_double',
+        points: 2,
+        text: 'Виды референдумов, предусмотренные законодательством Республики Беларусь: (a) __ и (b) __',
+        correctA: 'республиканские',
+        correctB: 'местные',
+        displayCorrect: 'a. Республиканские, b. Местные'
+      },
+      {
+        id: 15,
+        type: 'table_select',
+        points: 3,
+        text: 'Заполните таблицу, выбрав правильные названия ветвей власти для каждого описания (Законодательная, Исполнительная, Судебная)',
+        choices: ['Законодательная', 'Исполнительная', 'Судебная'],
+        rows: [
+          {
+            key: 'a',
+            description: 'Разрабатывает, принимает и изменяет законы, по которым живет государство',
+            correct: 'Законодательная'
+          },
+          {
+            key: 'b',
+            description: 'Разрешает правовые споры, защищает права граждан и следит за соблюдением законов, вынося приговоры и решения',
+            correct: 'Судебная'
+          },
+          {
+            key: 'c',
+            description: 'Организует практическое исполнение принятых законов и управляет повседневными делами страны',
+            correct: 'Исполнительная'
+          }
+        ],
+        displayCorrect: 'a. Законодательная; b. Судебная; c. Исполнительная'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. АВТОНОМНЫЙ ГЕНЕРАТОР QR-КОДОВ НА ЧИСТОМ JS (УРОВЕНЬ КОРРЕКЦИИ H)
+     * Реализует стандарт ISO/IEC 18004 (Byte mode, Error Correction Level H)
+     * для гарантированной генерации QR-кодов любого URL без внешних библиотек.
+     * =========================================================================
+     */
+    const QRGenerator = (() => {
+      // Таблицы полей Галуа GF(256) для полинома 0x11D
+      const EXP_TABLE = new Array(256);
+      const LOG_TABLE = new Array(256);
+      for (let i = 0; i < 8; i++) EXP_TABLE[i] = 1 << i;
+      for (let i = 8; i < 256; i++) {
+        EXP_TABLE[i] = EXP_TABLE[i - 4] ^ EXP_TABLE[i - 5] ^ EXP_TABLE[i - 6] ^ EXP_TABLE[i - 8];
+      }
+      for (let i = 0; i < 255; i++) {
+        LOG_TABLE[EXP_TABLE[i]] = i;
+      }
+
+      function glog(n) {
+        if (n < 1) throw new Error('glog(' + n + ')');
+        return LOG_TABLE[n];
+      }
+
+      function gexp(n) {
+        while (n < 0) n += 255;
+        while (n >= 256) n -= 255;
+        return EXP_TABLE[n];
+      }
+ class Polynomial {
+        constructor(num, shift) {
+          let offset = 0;
+          while (offset < num.length && num[offset] === 0) offset++;
+          this.num = new Array(num.length - offset + shift);
+          for (let i = 0; i < num.length - offset; i++) {
+            this.num[i] = num[i + offset];
+          }
+          for (let i = num.length - offset; i < this.num.length; i++) {
+            this.num[i] = 0;
+          }
+        }
+        get(index) { return this.num[index]; }
+        getLength() { return this.num.length; }
+        multiply(e) {
+          const num = new Array(this.getLength() + e.getLength() - 1).fill(0);
+          for (let i = 0; i < this.getLength(); i++) {
+            for (let j = 0; j < e.getLength(); j++) {
+              num[i + j] ^= gexp(glog(this.get(i)) + glog(e.get(j)));
+            }
+          }
+          return new Polynomial(num, 0);
+        }
+        mod(e) {
+          if (this.getLength() - e.getLength() < 0) return this;
+          const ratio = glog(this.get(0)) - glog(e.get(0));
+          const num = this.num.slice();
+          for (let i = 0; i < e.getLength(); i++) {
+            num[i] ^= gexp(glog(e.get(i)) + ratio);
+          }
+          return new Polynomial(num, 0).mod(e);
+        }
+      }
+
+      // Таблица блоков Рида-Соломона для уровня коррекции H (индекс 2 в стандарте) для версий 1..10
+      // Формат: [количество блоков, всего кодовых слов в блоке, кодовых слов данных в блоке]
+      const RS_BLOCK_TABLE_H = [
+        [1, 26, 9],                                   // Version 1
+        [1, 44, 16],                                  // Version 2
+        [2, 35, 13],                                  // Version 3
+        [4, 25, 9],                                   // Version 4
+        [2, 33, 11, 2, 34, 12],                       // Version 5
+        [4, 43, 15],                                  // Version 6
+        [4, 39, 13, 1, 40, 14],                       // Version 7
+        [4, 40, 14, 2, 41, 15],                       // Version 8
+        [4, 36, 12, 4, 37, 13],                       // Version 9
+        [6, 43, 15, 2, 44, 16]                        // Version 10
+      ];
+
+      // Позиции выравнивающих узоров (Alignment Patterns) для версий 1..10
+      const ALIGNMENT_PATTERNS = [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50]
+      ];
+
+      function getRSBlocksH(version) {
+        const row = RS_BLOCK_TABLE_H[version - 1];
+        const list = [];
+        for (let i = 0; i < row.length; i += 3) {
+          const count = row[i];
+          const totalCount = row[i + 1];
+          const dataCount = row[i + 2];
+          for (let j = 0; j < count; j++) {
+            list.push({ totalCount, dataCount });
+          }
+        }
+        return list;
+      }
+
+      function getBCHDigit(data) {
+        let digit = 0;
+        while (data !== 0) {
+          digit++;
+          data >>>= 1;
+        }
+        return digit;
+      }
+
+      // Format info для ECC Level H (0b10) и маски 0..7
+      function getBCHTypeInfo(data) {
+        let d = data << 10;
+        const G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+        while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+          d ^= G15 << (getBCHDigit(d) - getBCHDigit(G15));
+        }
+        return ((data << 10) | d) ^ ((1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1));
+      }
+
+      function getBCHTypeNumber(data) {
+        let d = data << 12;
+        const G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+        while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+          d ^= G18 << (getBCHDigit(d) - getBCHDigit(G18));
+        }
+        return (data << 12) | d;
+      }
+ function getErrorCorrectPolynomial(errorCorrectLength) {
+        let a = new Polynomial([1], 0);
+        for (let i = 0; i < errorCorrectLength; i++) {
+          a = a.multiply(new Polynomial([1, gexp(i)], 0));
+        }
+        return a;
+      }
+
+      function getMask(maskPattern, i, j) {
+        switch (maskPattern) {
+          case 0: return (i + j) % 2 === 0;
+          case 1: return i % 2 === 0;
+          case 2: return j % 3 === 0;
+          case 3: return (i + j) % 3 === 0;
+          case 4: return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0;
+          case 5: return ((i * j) % 2) + ((i * j) % 3) === 0;
+          case 6: return (((i * j) % 2) + ((i * j) % 3)) % 2 === 0;
+          case 7: return (((i * j) % 3) + ((i + j) % 2)) % 2 === 0;
+          default: return false;
+        }
+      }
+
+      function encodeUTF8(str) {
+        const bytes = [];
+        for (let i = 0; i < str.length; i++) {
+          let code = str.charCodeAt(i);
+          if (code < 0x80) {
+            bytes.push(code);
+          } else if (code < 0x800) {
+            bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+          } else if (code < 0xd800 || code >= 0xe000) {
+            bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+          } else {
+            i++;
+            code = 0x10000 + (((code & 0x3ff) << 10) | (str.charCodeAt(i) & 0x3ff));
+            bytes.push(
+              0xf0 | (code >> 18),
+              0x80 | ((code >> 12) & 0x3f),
+              0x80 | ((code >> 6) & 0x3f),
+              0x80 | (code & 0x3f)
+            );
+          }
+        }
+        return bytes;
+      }
+
+      class BitBuffer {
+        constructor() {
+          this.buffer = [];
+          this.length = 0;
+        }
+        put(num, length) {
+          for (let i = 0; i < length; i++) {
+            this.putBit(((num >>> (length - i - 1)) & 1) === 1);
+          }
+        }
+        putBit(bit) {
+          const bufIndex = Math.floor(this.length / 8);
+          if (this.buffer.length <= bufIndex) this.buffer.push(0);
+          if (bit) this.buffer[bufIndex] |= 0x80 >>> (this.length % 8);
+          this.length++;
+        }
+      }
+
+      function createBytes(buffer, rsBlocks) {
+        let offset = 0;
+        let maxDcCount = 0;
+        let maxEcCount = 0;
+        const dcdata = new Array(rsBlocks.length);
+        const ecdata = new Array(rsBlocks.length);
+
+        for (let r = 0; r < rsBlocks.length; r++) {
+          const dcCount = rsBlocks[r].dataCount;
+          const ecCount = rsBlocks[r].totalCount - dcCount;
+          maxDcCount = Math.max(maxDcCount, dcCount);
+          maxEcCount = Math.max(maxEcCount, ecCount);
+
+          dcdata[r] = new Array(dcCount);
+          for (let i = 0; i < dcdata[r].length; i++) {
+            dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+          }
+          offset += dcCount;
+
+          const rsPoly = getErrorCorrectPolynomial(ecCount);
+          const rawPoly = new Polynomial(dcdata[r], rsPoly.getLength() - 1);
+          const modPoly = rawPoly.mod(rsPoly);
+
+          ecdata[r] = new Array(rsPoly.getLength() - 1);
+          for (let i = 0; i < ecdata[r].length; i++) {
+            const modIndex = i + modPoly.getLength() - ecdata[r].length;
+            ecdata[r][i] = modIndex >= 0 ? modPoly.get(modIndex) : 0;
+          }
+        }
+
+        let totalCodeCount = 0;
+        for (let i = 0; i < rsBlocks.length; i++) totalCodeCount += rsBlocks[i].totalCount;
+
+        const data = new Array(totalCodeCount);
+        let index = 0;
+        for (let i = 0; i < maxDcCount; i++) {
+          for (let r = 0; r < rsBlocks.length; r++) {
+            if (i < dcdata[r].length) data[index++] = dcdata[r][i];
+          }
+        }
+        for (let i = 0; i < maxEcCount; i++) {
+          for (let r = 0; r < rsBlocks.length; r++) {
+            if (i < ecdata[r].length) data[index++] = ecdata[r][i];
+          }
+        }
+        return data;
+      }
+ function buildMatrix(text) {
+        const utf8Bytes = encodeUTF8(text);
+        // Подбираем минимальную версию 1..10 для уровня коррекции H
+        let version = 1;
+        for (; version <= 10; version++) {
+          const rsBlocks = getRSBlocksH(version);
+          const capacityBytes = rsBlocks.reduce((acc, b) => acc + b.dataCount, 0);
+          // 4 бита режим + 8 бит длина (для версий 1..9) + данные
+          const headerBytes = version <= 9 ? 2 : 3;
+          if (utf8Bytes.length + headerBytes <= capacityBytes) break;
+        }
+        if (version > 10) version = 10;
+
+        const rsBlocks = getRSBlocksH(version);
+        const buffer = new BitBuffer();
+        // Режим 0100 (Byte mode)
+        buffer.put(4, 4);
+        const charCountBits = version <= 9 ? 8 : 16;
+        const maxBytes = rsBlocks.reduce((acc, b) => acc + b.dataCount, 0) - (version <= 9 ? 2 : 3);
+        const payload = utf8Bytes.slice(0, maxBytes);
+        buffer.put(payload.length, charCountBits);
+        for (let i = 0; i < payload.length; i++) {
+          buffer.put(payload[i], 8);
+        }
+
+        let totalDataCount = 0;
+        for (let i = 0; i < rsBlocks.length; i++) totalDataCount += rsBlocks[i].dataCount;
+
+        if (buffer.length + 4 <= totalDataCount * 8) buffer.put(0, 4);
+        while (buffer.length % 8 !== 0) buffer.putBit(false);
+
+        while (true) {
+          if (buffer.length >= totalDataCount * 8) break;
+          buffer.put(0xec, 8);
+          if (buffer.length >= totalDataCount * 8) break;
+          buffer.put(0x11, 8);
+        }
+
+        const data = createBytes(buffer, rsBlocks);
+        const moduleCount = version * 4 + 17;
+
+        function makeGrid(maskPattern) {
+          const modules = Array.from({ length: moduleCount }, () => new Array(moduleCount).fill(null));
+
+          function setupPositionProbePattern(row, col) {
+            for (let r = -1; r <= 7; r++) {
+              if (row + r <= -1 || moduleCount <= row + r) continue;
+              for (let c = -1; c <= 7; c++) {
+                if (col + c <= -1 || moduleCount <= col + c) continue;
+                if (
+                  (0 <= r && r <= 6 && (c === 0  c === 6)) 
+                  (0 <= c && c <= 6 && (r === 0  r === 6)) 
+                  (2 <= r && r <= 4 && 2 <= c && c <= 4)
+                ) {
+                  modules[row + r][col + c] = true;
+                } else {
+                  modules[row + r][col + c] = false;
+                }
+              }
+            }
+          }
+
+          setupPositionProbePattern(0, 0);
+          setupPositionProbePattern(moduleCount - 7, 0);
+          setupPositionProbePattern(0, moduleCount - 7);
+
+          // Выравнивающие узоры
+          const pos = ALIGNMENT_PATTERNS[version - 1];
+          for (let i = 0; i < pos.length; i++) {
+            for (let j = 0; j < pos.length; j++) {
+              const row = pos[i];
+              const col = pos[j];
+              if (modules[row][col] !== null) continue;
+              for (let r = -2; r <= 2; r++) {
+                for (let c = -2; c <= 2; c++) {
+                  modules[row + r][col + c] =
+                    r === -2  r === 2  c === -2  c === 2  (r === 0 && c === 0);
+                }
+              }
+            }
+          }
+
+          // Синхронизирующие полосы (Timing patterns)
+          for (let r = 8; r < moduleCount - 8; r++) {
+            if (modules[r][6] === null) modules[r][6] = r % 2 === 0;
+          }
+          for (let c = 8; c < moduleCount - 8; c++) {
+            if (modules[6][c] === null) modules[6][c] = c % 2 === 0;
+          }
+
+          // Информация о формате (ECC Level H = 2 -> бинарно 10)
+          const formatBits = getBCHTypeInfo((2 << 3) | maskPattern);
+          for (let i = 0; i < 15; i++) {
+            const mod = ((formatBits >> i) & 1) === 1;
+            if (i < 6) modules[i][8] = mod;
+            else if (i < 8) modules[i + 1][8] = mod;
+            else modules[moduleCount - 15 + i][8] = mod;
+ if (i < 8) modules[8][moduleCount - i - 1] = mod;
+            else if (i < 9) modules[8][15 - i - 1 + 1] = mod;
+            else modules[8][15 - i - 1] = mod;
+          }
+          modules[moduleCount - 8][8] = true;
+
+          // Версионная информация (для версий >= 7)
+          if (version >= 7) {
+            const verBits = getBCHTypeNumber(version);
+            for (let i = 0; i < 18; i++) {
+              const mod = ((verBits >> i) & 1) === 1;
+              modules[Math.floor(i / 3)][(i % 3) + moduleCount - 8 - 3] = mod;
+              modules[(i % 3) + moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+            }
+          }
+
+          // Размещение данных змейкой
+          let inc = -1;
+          let row = moduleCount - 1;
+          let bitIndex = 7;
+          let byteIndex = 0;
+
+          for (let col = moduleCount - 1; col > 0; col -= 2) {
+            if (col === 6) col--;
+            while (true) {
+              for (let c = 0; c < 2; c++) {
+                if (modules[row][col - c] === null) {
+                  let dark = false;
+                  if (byteIndex < data.length) {
+                    dark = ((data[byteIndex] >>> bitIndex) & 1) === 1;
+                  }
+                  if (getMask(maskPattern, row, col - c)) {
+                    dark = !dark;
+                  }
+                  modules[row][col - c] = dark;
+                  bitIndex--;
+                  if (bitIndex === -1) {
+                    byteIndex++;
+                    bitIndex = 7;
+                  }
+                }
+              }
+              row += inc;
+              if (row < 0 || moduleCount <= row) {
+                row -= inc;
+                inc = -inc;
+                break;
+              }
+            }
+          }
+          return modules;
+        }
+
+        // Выбор оптимальной маски с наименьшим штрафом
+        let bestMask = 0;
+        let minPenalty = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const grid = makeGrid(m);
+          let penalty = 0;
+          let darkCount = 0;
+          for (let r = 0; r < moduleCount; r++) {
+            for (let c = 0; c < moduleCount; c++) {
+              if (grid[r][c]) darkCount++;
+              if (r < moduleCount - 1 && c < moduleCount - 1) {
+                const v = grid[r][c];
+                if (v === grid[r + 1][c] && v === grid[r][c + 1] && v === grid[r + 1][c + 1]) {
+                  penalty += 3;
+                }
+              }
+            }
+          }
+          const ratio = Math.abs((darkCount * 100) / (moduleCount * moduleCount) - 50) / 5;
+          penalty += Math.floor(ratio) * 10;
+          if (penalty < minPenalty) {
+            minPenalty = penalty;
+            bestMask = m;
+          }
+        }
+
+        return makeGrid(bestMask);
+      }
+
+      /**
+       * Отрисовка QR-кода на HTML5 Canvas с разрешением 600x600px и белыми полями (quiet zone)
+       */
+      function renderToCanvas(canvas, text) {
+        const matrix = buildMatrix(text || 'https://example.com');
+        const count = matrix.length;
+        const size = 600;
+        canvas.width = size;
+        canvas.height = size;
+
+        const ctx = canvas.getContext('2d');
+        // Белый фон + тихая зона (4 модуля с каждой стороны)
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+
+        const quietModules = 4;
+        const totalModules = count + quietModules * 2;
+        const cellSize = Math.floor(size / totalModules);
+        const offset = Math.floor((size - cellSize * count) / 2);
+
+        ctx.fillStyle = '#0f172a';
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (matrix[r][c]) {
+              ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+            }
+          }
+        }
+      }
+
+      return { renderToCanvas };
+    })();
+/**
+     * =========================================================================
+     * 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И СОХРАНЕНИЕ В LOCALSTORAGE
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'belarus_election_quiz_state_v1';
+    const CUSTOM_URL_KEY = 'belarus_election_quiz_permanent_url';
+
+    let appState = {
+      screen: 'start', // 'start' | 'quiz' | 'results'
+      currentIndex: 0,
+      answers: {} // { [questionId]: value }
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Игнорируем ограничения приватного режима браузера
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          appState = {
+            screen: parsed.screen || 'start',
+            currentIndex: Number.isInteger(parsed.currentIndex) ? parsed.currentIndex : 0,
+            answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {}
+          };
+        }
+      } catch (e) {
+        // Игнорируем повреждённые данные
+      }
+    }
+
+    function clearSavedProgress() {
+      appState = {
+        screen: 'start',
+        currentIndex: 0,
+        answers: {}
+      };
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    /**
+     * =========================================================================
+     * 4. УТИЛИТЫ НОРМАЛИЗАЦИИ, ВАЛИДАЦИИ И ОЦЕНКИ ОТВЕТОВ
+     * =========================================================================
+     */
+    function normalizeText(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/ё/g, 'е')
+        .replace(/\s+/g, ' ');
+    }
+
+    function formatPointsLabel(pts) {
+      if (pts === 1) return '1 балл';
+      if (pts >= 2 && pts <= 4) return ${pts} балла;
+      return ${pts} баллов;
+    }
+
+    function getQuestionTypeLabel(type) {
+      switch (type) {
+        case 'single': return 'Множественный выбор';
+        case 'fill_single': return 'Заполнить пробел';
+        case 'fill_double': return 'Заполнить пробелы (2 поля)';
+        case 'table_select': return 'Заполнить таблицу (3 строки)';
+        default: return 'Вопрос';
+      }
+    }
+
+    /**
+     * Проверка, дан ли ответ на текущий вопрос перед переходом далее
+     */
+    function validateCurrentQuestion(question) {
+      const ans = appState.answers[question.id];
+
+      if (question.type === 'single') {
+        if (typeof ans !== 'number'  ans < 0  ans >= question.options.length) {
+          return {
+            valid: false,
+            message: 'Пожалуйста, выберите один из вариантов ответа, чтобы продолжить.'
+          };
+        }
+        return { valid: true };
+      }
+
+      if (question.type === 'fill_single') {
+        if (!ans || normalizeText(ans).length === 0) {
+          return {
+            valid: false,
+            message: 'Пожалуйста, впишите ответ в поле (a), чтобы продолжить.',
+            missingFields: ['a']
+          };
+        }
+        return { valid: true };
+      }
+
+      if (question.type === 'fill_double') {
+        const missing = [];
+        if (!ans || normalizeText(ans.a).length === 0) missing.push('a');
+        if (!ans || normalizeText(ans.b).length === 0) missing.push('b');
+        if (missing.length > 0) {
+          return {
+            valid: false,
+            message: 'Заполните оба пропуска (a) и (b), чтобы продолжить.',
+            missingFields: missing
+          };
+        }
+        return { valid: true };
+      }
+
+      if (question.type === 'table_select') {
+for (const row of question.rows) {
+          if (!ans || !ans[row.key]) missing.push(row.key);
+        }
+        if (missing.length > 0) {
+          return {
+            valid: false,
+            message: 'Выберите название ветви власти для каждой строки таблицы, чтобы продолжить.',
+            missingFields: missing
+          };
+        }
+        return { valid: true };
+      }
+
+      return { valid: true };
+    }
+
+    /**
+     * Подсчёт баллов по конкретному вопросу и формирование данных для разбора
+     */
+    function evaluateQuestion(question) {
+      const ans = appState.answers[question.id];
+
+      if (question.type === 'single') {
+        const isCorrect = ans === question.correctIndex;
+        return {
+          earned: isCorrect ? question.points : 0,
+          max: question.points,
+          status: isCorrect ? 'correct' : 'incorrect',
+          userAnswerText: typeof ans === 'number' ? question.options[ans] : 'Нет ответа',
+          correctAnswerText: question.options[question.correctIndex]
+        };
+      }
+
+      if (question.type === 'fill_single') {
+        const normUser = normalizeText(ans);
+        const isCorrect = question.acceptedAnswers.some(acc => normalizeText(acc) === normUser);
+        return {
+          earned: isCorrect ? question.points : 0,
+          max: question.points,
+          status: isCorrect ? 'correct' : 'incorrect',
+          userAnswerText: ans ? a. ${ans.trim()} : 'Нет ответа',
+          correctAnswerText: question.displayCorrect
+        };
+      }
+
+      if (question.type === 'fill_double') {
+        const normA = normalizeText(ans?.a);
+        const normB = normalizeText(ans?.b);
+        const targetA = normalizeText(question.correctA);
+        const targetB = normalizeText(question.correctB);
+
+        let earned = 0;
+        // Прямой порядок или обратный порядок (оба вида референдумов названы верно)
+        if ((normA === targetA && normB === targetB) || (normA === targetB && normB === targetA)) {
+          earned = 2;
+        } else if (
+          normA === targetA ||
+          normA === targetB ||
+          (normB === targetB && normB !== normA) ||
+          (normB === targetA && normB !== normA)
+        ) {
+          earned = 1;
+        }
+
+        let status = 'incorrect';
+        if (earned === question.points) status = 'correct';
+        else if (earned > 0) status = 'partial';
+
+        return {
+          earned,
+          max: question.points,
+          status,
+          userAnswerText: a. ${(ans?.a || '').trim() || '—'}, b. ${(ans?.b || '').trim() || '—'},
+          correctAnswerText: question.displayCorrect
+        };
+      }
+
+      if (question.type === 'table_select') {
+        let earned = 0;
+        const userParts = [];
+        for (const row of question.rows) {
+          const val = ans?.[row.key] || '—';
+          userParts.push(${row.key}. ${val});
+          if (val === row.correct) earned += 1;
+        }
+
+        let status = 'incorrect';
+        if (earned === question.points) status = 'correct';
+        else if (earned > 0) status = 'partial';
+
+        return {
+          earned,
+          max: question.points,
+          status,
+          userAnswerText: userParts.join('; '),
+          correctAnswerText: question.displayCorrect
+        };
+      }
+
+      return { earned: 0, max: question.points, status: 'incorrect', userAnswerText: '', correctAnswerText: '' };
+    }
+
+    /**
+     * =========================================================================
+     * 5. УПРАВЛЕНИЕ ЭКРАНАМИ И ОТРИСОВКА ИНТЕРФЕЙСА
+     * =========================================================================
+     */
+    const screenStart = document.getElementById('screen-start');
+    const screenQuiz = document.getElementById('screen-quiz');
+    const screenResults = document.getElementById('screen-results');
+
+    function showScreen(name) {
+      appState.screen = name;
+      saveState();
+
+      screenStart.classList.add('hidden');
+      screenQuiz.classList.add('hidden');
+      screenResults.classList.add('hidden');
+if (name === 'start') {
+        updateResumeNotice();
+        screenStart.classList.remove('hidden');
+      } else if (name === 'quiz') {
+        renderQuestion();
+        screenQuiz.classList.remove('hidden');
+      } else if (name === 'results') {
+        renderResults();
+        screenResults.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateResumeNotice() {
+      const resumeNotice = document.getElementById('resume-notice');
+      const hasAnsweredAny = Object.keys(appState.answers).length > 0;
+      if (hasAnsweredAny) {
+        resumeNotice.classList.remove('hidden');
+      } else {
+        resumeNotice.classList.add('hidden');
+      }
+    }
+
+    function hideValidationError() {
+      const errBox = document.getElementById('validation-error');
+      errBox.classList.add('hidden');
+      document.querySelectorAll('.field-error-ring').forEach(el => {
+        el.classList.remove('field-error-ring', 'border-rose-500', 'ring-2', 'ring-rose-200');
+      });
+    }
+
+    function showValidationError(message, missingFields = []) {
+      const errBox = document.getElementById('validation-error');
+      const errText = document.getElementById('validation-error-text');
+      const card = document.getElementById('question-card');
+
+      errText.textContent = message;
+      errBox.classList.remove('hidden');
+
+      card.classList.remove('shake');
+      void card.offsetWidth; // перезапуск анимации
+      card.classList.add('shake');
+
+      missingFields.forEach(key => {
+        const inputEl = document.querySelector([data-field-key="${key}"]);
+        if (inputEl) {
+          inputEl.classList.add('field-error-ring', 'border-rose-500', 'ring-2', 'ring-rose-200');
+        }
+      });
+    }
+
+    function renderQuestion() {
+      hideValidationError();
+      const q = QUIZ_QUESTIONS[appState.currentIndex];
+      const total = QUIZ_QUESTIONS.length;
+
+      // Обновляем прогресс-бар и заголовки
+      document.getElementById('progress-label').textContent = Вопрос ${appState.currentIndex + 1} из ${total};
+      document.getElementById('question-points-badge').textContent = formatPointsLabel(q.points);
+      document.getElementById('progress-bar-fill').style.width = ${((appState.currentIndex + 1) / total) * 100}%;
+
+      document.getElementById('question-type-tag').textContent = getQuestionTypeLabel(q.type);
+      document.getElementById('question-text').textContent = ${q.id}. ${q.text};
+
+      // Кнопки навигации
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtnText = document.getElementById('next-btn-text');
+      prevBtn.disabled = appState.currentIndex === 0;
+      nextBtnText.textContent = appState.currentIndex === total - 1 ? 'Завершить квиз' : 'Далее';
+
+      const body = document.getElementById('question-body');
+      body.innerHTML = '';
+
+      // 1. Одиночный выбор
+      if (q.type === 'single') {
+        const selectedIdx = appState.answers[q.id];
+        q.options.forEach((optText, idx) => {
+          const isSelected = selectedIdx === idx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = [
+            'w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-center gap-3.5 min-h-[56px]',
+            isSelected
+              ? 'border-emerald-600 bg-emerald-50/70 text-slate-900 shadow-xs'
+              : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-slate-800'
+          ].join(' ');
+
+          btn.innerHTML = 
+            <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+              isSelected ? 'border-emerald-600 bg-emerald-600' : 'border-slate-300 bg-white'
+            }">
+              ${isSelected ? '<span class="w-2.5 h-2.5 rounded-full bg-white"></span>' : ''}
+            </span>
+            <span class="text-base sm:text-lg font-medium leading-snug">${optText}</span>
+          ;
+ btn.addEventListener('click', () => {
+            appState.answers[q.id] = idx;
+            saveState();
+            renderQuestion();
+          });
+
+          body.appendChild(btn);
+        });
+      }
+
+      // 2. Заполнить 1 пробел (вопрос 9)
+      if (q.type === 'fill_single') {
+        const currentVal = appState.answers[q.id] || '';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200';
+        wrapper.innerHTML = 
+          <label for="input-fill-a" class="block text-sm font-bold text-slate-700 mb-2">
+            Введите ответ для пропуска (a):
+          </label>
+          <input
+            id="input-fill-a"
+            data-field-key="a"
+            type="text"
+            autocomplete="off"
+            placeholder="${q.placeholder}"
+            class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-base sm:text-lg text-slate-900 font-medium focus:outline-none focus:border-emerald-600 transition-colors min-h-[52px]"
+          />
+        ;
+        body.appendChild(wrapper);
+
+        const inputEl = wrapper.querySelector('#input-fill-a');
+        inputEl.value = currentVal;
+        inputEl.addEventListener('input', (e) => {
+          appState.answers[q.id] = e.target.value;
+          saveState();
+          hideValidationError();
+        });
+      }
+
+      // 3. Заполнить 2 пробела (вопрос 14)
+      if (q.type === 'fill_double') {
+        const currentObj = appState.answers[q.id] || { a: '', b: '' };
+        const wrapper = document.createElement('div');
+        wrapper.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+        wrapper.innerHTML = 
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <label for="input-fill-double-a" class="block text-sm font-bold text-slate-700 mb-2">
+              Пропуск (a):
+            </label>
+            <input
+              id="input-fill-double-a"
+              data-field-key="a"
+              type="text"
+              autocomplete="off"
+              placeholder="Введите вид референдума"
+              class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-base text-slate-900 font-medium focus:outline-none focus:border-emerald-600 transition-colors min-h-[52px]"
+            />
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <label for="input-fill-double-b" class="block text-sm font-bold text-slate-700 mb-2">
+              Пропуск (b):
+            </label>
+            <input
+              id="input-fill-double-b"
+              data-field-key="b"
+              type="text"
+              autocomplete="off"
+              placeholder="Введите вид референдума"
+              class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-base text-slate-900 font-medium focus:outline-none focus:border-emerald-600 transition-colors min-h-[52px]"
+            />
+          </div>
+        ;
+        body.appendChild(wrapper);
+
+        const inputA = wrapper.querySelector('#input-fill-double-a');
+        const inputB = wrapper.querySelector('#input-fill-double-b');
+        inputA.value = currentObj.a || '';
+        inputB.value = currentObj.b || '';
+
+        inputA.addEventListener('input', (e) => {
+          const prev = appState.answers[q.id] || { a: '', b: '' };
+          appState.answers[q.id] = { ...prev, a: e.target.value };
+          saveState();
+          hideValidationError();
+        });
+
+        inputB.addEventListener('input', (e) => {
+          const prev = appState.answers[q.id] || { a: '', b: '' };
+          appState.answers[q.id] = { ...prev, b: e.target.value };
+          saveState();
+          hideValidationError();
+        });
+      }
+// 4. Таблица с выпадающими списками (вопрос 15)
+      if (q.type === 'table_select') {
+        const currentTable = appState.answers[q.id] || { a: '', b: '', c: '' };
+        const tableContainer = document.createElement('div');
+        tableContainer.className = 'space-y-3.5';
+
+        q.rows.forEach((row) => {
+          const rowCard = document.createElement('div');
+          rowCard.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4';
+
+          const optionsHtml = q.choices
+            .map(
+              (choice) =>
+                <option value="${choice}" ${currentTable[row.key] === choice ? 'selected' : ''}>${choice}</option>
+            )
+            .join('');
+
+          rowCard.innerHTML = 
+            <div class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed md:w-3/5">
+              ${row.description}
+            </div>
+            <div class="flex items-center gap-2.5 md:w-2/5 shrink-0">
+              <span class="font-bold text-slate-700 text-base shrink-0">(${row.key})</span>
+              <select
+                data-field-key="${row.key}"
+                aria-label="Выберите ветвь власти для пункта (${row.key})"
+                class="flex-1 px-3.5 py-3 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-semibold text-slate-900 focus:outline-none focus:border-emerald-600 transition-colors min-h-[50px]"
+              >
+                <option value="">— Выберите —</option>
+                ${optionsHtml}
+              </select>
+              <span class="text-sm sm:text-base font-medium text-slate-600 shrink-0">власть</span>
+            </div>
+          ;
+
+          const selectEl = rowCard.querySelector('select');
+          selectEl.addEventListener('change', (e) => {
+            const prev = appState.answers[q.id] || { a: '', b: '', c: '' };
+            appState.answers[q.id] = { ...prev, [row.key]: e.target.value };
+            saveState();
+            hideValidationError();
+          });
+
+          tableContainer.appendChild(rowCard);
+        });
+
+        body.appendChild(tableContainer);
+      }
+    }
+
+    /**
+     * Отрисовка экрана результатов
+     */
+    function renderResults() {
+      let totalEarned = 0;
+      const totalMax = 18;
+      let fullyCorrectQuestions = 0;
+
+      const reviewList = document.getElementById('review-list');
+      reviewList.innerHTML = '';
+
+      QUIZ_QUESTIONS.forEach((q) => {
+        const res = evaluateQuestion(q);
+        totalEarned += res.earned;
+        if (res.status === 'correct') fullyCorrectQuestions++;
+
+        let statusBadge = '';
+        let cardBorder = 'border-slate-200';
+        if (res.status === 'correct') {
+          statusBadge = <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">✓ Верно (${res.earned}/${res.max} б.)</span>;
+          cardBorder = 'border-emerald-200 bg-emerald-50/20';
+        } else if (res.status === 'partial') {
+          statusBadge = <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800">◐ Частично верно (${res.earned}/${res.max} б.)</span>;
+          cardBorder = 'border-amber-200 bg-amber-50/20';
+        } else {
+          statusBadge = <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800">✕ Неверно (0/${res.max} б.)</span>;
+          cardBorder = 'border-rose-200 bg-rose-50/20';
+        }
+
+        const item = document.createElement('div');
+        item.className = p-4 sm:p-5 rounded-2xl border ${cardBorder};
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+ <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Вопрос ${q.id} из 15</span>
+            ${statusBadge}
+          </div>
+          <p class="text-base font-bold text-slate-900 mb-3 leading-snug">
+            ${q.text}
+          </p>
+          <div class="space-y-1.5 text-sm">
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200/80">
+              <span class="text-slate-500 font-medium">Ваш ответ:</span>
+              <span class="font-semibold ${res.status === 'correct' ? 'text-emerald-800' : 'text-slate-900'}">
+                ${escapeHtml(res.userAnswerText)}
+              </span>
+            </div>
+            ${
+              res.status !== 'correct'
+                ? <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                    <span class="text-emerald-800 font-medium">Правильный ответ:</span>
+                    <span class="font-bold text-emerald-950">${escapeHtml(res.correctAnswerText)}</span>
+                  </div>
+                : ''
+            }
+          </div>
+        ;
+        reviewList.appendChild(item);
+      });
+
+      const percent = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById('score-points').textContent = ${totalEarned} из ${totalMax};
+      document.getElementById('score-percent').textContent = ${percent}%;
+      document.getElementById('score-questions').textContent = ${fullyCorrectQuestions} из ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /**
+     * =========================================================================
+     * 6. УПРАВЛЕНИЕ ПОСТОЯННЫМ QR-КОДОМ, СКАЧИВАНИЕМ И ПЕЧАТЬЮ
+     * =========================================================================
+     */
+    const qrModal = document.getElementById('qr-modal');
+    const qrUrlInput = document.getElementById('qr-url-input');
+    const qrCanvas = document.getElementById('qr-canvas');
+    const qrWarning = document.getElementById('qr-url-warning');
+    const detectedProtocolLabel = document.getElementById('detected-protocol-label');
+    const qrEncodedCaption = document.getElementById('qr-encoded-caption');
+
+    function isPublicPermanentUrl(url) {
+      if (!url) return false;
+      try {
+        const parsed = new URL(url);
+        const isHttp = parsed.protocol === 'http:' || parsed.protocol === 'https:';
+        const isLocalHost =
+          parsed.hostname === 'localhost' ||
+          parsed.hostname === '127.0.0.1' ||
+          parsed.hostname === '0.0.0.0' ||
+          parsed.hostname.endsWith('.local');
+        return isHttp && !isLocalHost;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function refreshQrCode(urlValue) {
+      const cleanUrl = (urlValue || '').trim();
+      const targetUrl = cleanUrl || 'https://username.github.io/quiz/';
+
+      if (isPublicPermanentUrl(cleanUrl)) {
+        qrWarning.classList.add('hidden');
+      } else {
+        detectedProtocolLabel.textContent = cleanUrl || window.location.protocol;
+        qrWarning.classList.remove('hidden');
+      }
+
+      QRGenerator.renderToCanvas(qrCanvas, targetUrl);
+      qrEncodedCaption.textContent = targetUrl;
+
+      // Сохраняем введённый пользователем постоянный URL
+      if (cleanUrl) {
+        try {
+          localStorage.setItem(CUSTOM_URL_KEY, cleanUrl);
+        } catch (e) {}
+      }
+    }
+
+    function openQrModal() {
+      let savedCustomUrl = '';
+      try {
+        savedCustomUrl = localStorage.getItem(CUSTOM_URL_KEY) || '';
+      } catch (e) {}
+
+      const currentHref = window.location.href;
+      if (isPublicPermanentUrl(currentHref)) {
+        qrUrlInput.value = currentHref;
+      } else if (savedCustomUrl) {
+        qrUrlInput.value = savedCustomUrl;
+      } else {
+        qrUrlInput.value = '';
+      }
+
+      refreshQrCode(qrUrlInput.value);
+      qrModal.classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      qrModal.classList.add('hidden');
+    }
+ // События модального окна QR-кода
+    qrUrlInput.addEventListener('input', (e) => {
+      refreshQrCode(e.target.value);
+    });
+
+    document.getElementById('copy-url-btn').addEventListener('click', () => {
+      const valueToCopy = qrUrlInput.value.trim() || 'https://username.github.io/quiz/';
+      const tempInput = document.createElement('input');
+      tempInput.value = valueToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('copy-feedback');
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 2500);
+      } catch (e) {}
+      document.body.removeChild(tempInput);
+    });
+
+    document.getElementById('download-qr-btn').addEventListener('click', () => {
+      const dataUrl = qrCanvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = 'qr-code-kviz-izbiratelnoe-pravo-rb.png';
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    document.getElementById('print-qr-btn').addEventListener('click', () => {
+      const dataUrl = qrCanvas.toDataURL('image/png');
+      const printImg = document.getElementById('print-qr-img');
+      const printUrlText = document.getElementById('print-url-text');
+
+      printImg.src = dataUrl;
+      printUrlText.textContent = qrUrlInput.value.trim() || 'https://username.github.io/quiz/';
+      window.print();
+    });
+
+    // Кнопки открытия/закрытия QR-окна
+    document.getElementById('open-qr-header-btn').addEventListener('click', openQrModal);
+    document.getElementById('start-qr-btn').addEventListener('click', openQrModal);
+    document.getElementById('results-qr-btn').addEventListener('click', openQrModal);
+    document.getElementById('footer-qr-btn').addEventListener('click', openQrModal);
+    document.getElementById('close-qr-modal-btn').addEventListener('click', closeQrModal);
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) closeQrModal();
+    });
+
+    /**
+     * =========================================================================
+     * 7. НАВИГАЦИЯ КВИЗА И ИНИЦИАЛИЗАЦИЯ
+     * =========================================================================
+     */
+    document.getElementById('header-home-btn').addEventListener('click', () => {
+      showScreen('start');
+    });
+
+    document.getElementById('start-quiz-btn').addEventListener('click', () => {
+      clearSavedProgress();
+      showScreen('quiz');
+    });
+
+    document.getElementById('resume-quiz-btn').addEventListener('click', () => {
+      if (appState.currentIndex < 0 || appState.currentIndex >= QUIZ_QUESTIONS.length) {
+        appState.currentIndex = 0;
+      }
+      showScreen('quiz');
+    });
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      if (appState.currentIndex > 0) {
+        appState.currentIndex--;
+        saveState();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      const currentQuestion = QUIZ_QUESTIONS[appState.currentIndex];
+      const check = validateCurrentQuestion(currentQuestion);
+
+      if (!check.valid) {
+        showValidationError(check.message, check.missingFields || []);
+        return;
+      }
+
+      if (appState.currentIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.currentIndex++;
+        saveState();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showScreen('results');
+      }
+    });
+
+    document.getElementById('restart-quiz-btn').addEventListener('click', () => {
+      clearSavedProgress();
+      showScreen('start');
+    });
+ // Инициализация при загрузке страницы
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      if (appState.screen === 'results' && Object.keys(appState.answers).length === QUIZ_QUESTIONS.length) {
+        showScreen('results');
+      } else if (appState.screen === 'quiz') {
+        showScreen('quiz');
+      } else {
+        showScreen('start');
+      }
+    });
+  </script>
+</body>
+</html>
+`
